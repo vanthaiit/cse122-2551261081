@@ -1,0 +1,42 @@
+body {
+  margin: 50px;
+  font-family: "Times New Roman", Times, serif;
+}
+div.bo-cuc-2-cot {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+}
+h1 {
+  color: #c2185b;
+  font-size: 26px;
+  text-align: center;
+  margin: 0 0 22px;
+}
+h2.nhan-muc {
+  background-color: #ffc0cb;
+  color: black;
+  font-weight: bold;
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 16px;
+}
+ul.ds-tron {
+  line-height: 1.9;
+  list-style-type: circle;
+  margin-top: 0;
+}
+ul.ds-vuong {
+  line-height: 1.9;
+  list-style-type: square;
+  margin-top: 0;
+}
+p {
+  color: #0000ee;
+  text-decoration: underline;
+  text-align: center;
+}
+img {
+  width: 100%;
+  height: 100%;
+}

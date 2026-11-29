@@ -39,7 +39,7 @@ p.sapo {
 p.than-bai {
   text-align: justify;
   line-height: 1.6;
-  overflow: hidden;
+
   margin-top: 0;
 }
 p.than-bai::first-letter {
