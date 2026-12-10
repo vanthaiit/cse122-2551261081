@@ -1,0 +1,119 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background: #f1f5f9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #1e293b;
+}
+.the-form {
+  width: 660px;
+  border-radius: 12px;
+  background-color: white;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+  max-width: 660px;
+}
+.the-form header {
+  background-color: #0f766e;
+  color: white;
+  padding: 20px 26px;
+}
+.the-form header h1 {
+  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+.the-form header p {
+  font-size: 0.95rem;
+  margin: 0;
+}
+form {
+  padding: 20px;
+}
+.dong-2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.dong-1-cot {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.nhom {
+  display: flex;
+  flex-direction: column;
+}
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: #ffffff;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+textarea {
+  resize: vertical; /* khiến người  dùng chỉ có thể kéo khung viết xuống được*/
+}
+.kiem-tra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.kiem-tra input {
+  width: 18px;
+  height: 18px;
+}
+.hop-kiem label {
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Hai nút bấm */
+.nut {
+  display: flex;
+  gap: 12px;
+}
+.nut button {
+  line-height: 1;
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nut button[type="submit"] {
+  background: #0f766e;
+  color: #ffffff;
+}
+.nut button[type="reset"] {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+@media (max-width: 520px) {
+  .dong-2-cot {
+    grid-template-columns: 1fr;
+  }
+}

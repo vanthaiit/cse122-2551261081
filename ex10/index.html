@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tạo biểu mẫu</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <article class="the-form">
+      <header>
+        <h1>Liên hệ với chúng tôi</h1>
+        <p>
+          Vui lòng điền thông tin bên dưới, chúng tôi sẽ phản hồi trong 24 giờ.
+        </p>
+      </header>
+      <form action="#" method="post">
+        <div class="dong-2-cot">
+          <div class="nhom">
+            <label for="ho-ten">Họ và tên</label>
+            <input type="text" id="ho-ten" name="ho-ten" required />
+          </div>
+          <div class="nhom">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required />
+          </div>
+        </div>
+        <div class="dong-2-cot">
+          <div class="nhom">
+            <label for="sdt">Số điện thoại</label>
+            <input type="tel" name="sdt" id="sdt" required />
+          </div>
+          <div class="nhom">
+            <label for="chu-de">Chủ đề</label>
+            <select name="chu-de" id="chu-de">
+              <option>Hỏi về khóa học</option>
+              <option>Hỗ trợ kỹ thuật</option>
+              <option>Khác</option>
+            </select>
+          </div>
+        </div>
+        <div class="dong-1-cot">
+          <label for="noi-dung">Nội dung</label>
+          <textarea name="noi-dung" id="noi-dung" rows="4"></textarea>
+        </div>
+        <div class="kiem-tra">
+          <input type="checkbox" name="check" id="check" />
+          <label for="check">Tôi đồng ý nhận email phản hồi.</label>
+        </div>
+        <div class="nut">
+          <button type="submit">Gửi liên hệ</button>
+          <button type="reset">Nhập lại</button>
+        </div>
+      </form>
+    </article>
+  </body>
+</html>
