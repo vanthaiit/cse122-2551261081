@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="khung-bai">
+      <div class="to-lich" id="ket-qua">
+        <div class="nam"></div>
+        <div class="thang"></div>
+        <div class="ngay"></div>
+        <div class="thu"></div>
+      </div>
+      <p class="chao" id="loi-chao"></p>
+      <form action="#" id="form-lich">
+        <label for="o-ngay"
+          >Ngày
+          <input
+            type="number"
+            name="o-ngay"
+            id="o-ngay"
+            min="1"
+            max="31"
+            required
+          />
+        </label>
+        <label for="o-thang"
+          >Tháng
+          <input
+            type="number"
+            name="o-thang"
+            id="o-thang"
+            min="1"
+            max="12"
+            required
+          />
+        </label>
+        <label for="o-nam"
+          >Năm
+          <input type="number" name="o-nam" id="o-nam" required />
+        </label>
+        <button type="submit">In lịch</button>
+      </form>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
