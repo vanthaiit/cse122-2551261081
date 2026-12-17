@@ -1,0 +1,145 @@
+:root {
+  --color-bg: #0f172a;
+  --color-body: #111827;
+  --color-shadow: rgba(0, 0, 0, 0.5);
+  --color-screen-bg: #022c22;
+  --color-screen-text: #4ade80;
+  --color-btn-text: #f8fafc;
+  --color-btn-number: #25313f;
+  --color-btn-operator: #0d6efd;
+  --color-btn-clear: #dc2626;
+  --color-btn-equal: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-bg);
+}
+
+/* Vỏ máy tính */
+.may-tinh {
+  width: 100%;
+  max-width: 320px;
+  background-color: var(--color-body);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 20px 50px var(--color-shadow);
+}
+
+/* Màn hình hiển thị */
+.man-hinh {
+  background-color: var(--color-screen-bg);
+  color: var(--color-screen-text);
+  font-family: "Consolas", "Courier New", monospace;
+  text-align: right;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.phep-tinh {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  min-height: 1.3em;
+  word-break: break-all;
+}
+
+.ket-qua {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  word-break: break-all;
+}
+
+/* Bàn phím lưới 4 cột × 5 hàng */
+.ban-phim {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nut {
+  border: none;
+  border-radius: 10px;
+  height: 54px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-btn-text);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.08s ease;
+  user-select: none;
+}
+
+.nut:hover {
+  filter: brightness(1.12);
+}
+
+.nut:active {
+  transform: scale(0.96);
+}
+
+.nut-so {
+  background-color: var(--color-btn-number);
+}
+
+.nut-khong {
+  grid-column: span 2;
+}
+
+.nut-phep-tinh {
+  background-color: var(--color-btn-operator);
+}
+
+.nut-xoa {
+  background-color: var(--color-btn-clear);
+}
+
+.nut-bang {
+  background-color: var(--color-btn-equal);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 400px) {
+  body {
+    padding: 12px;
+  }
+
+  .may-tinh {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .man-hinh {
+    padding: 12px;
+    margin-bottom: 12px;
+    min-height: 78px;
+  }
+
+  .ket-qua {
+    font-size: 28px;
+  }
+
+  .ban-phim {
+    gap: 8px;
+  }
+
+  .nut {
+    height: 48px;
+    font-size: 1.05rem;
+  }
+}
