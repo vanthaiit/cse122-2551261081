@@ -1,0 +1,98 @@
+:root {
+  --color-primary: #e65100;
+  --color-cm: #2e7d32;
+  --color-bg: #f4fbf4;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+  color: #333;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Tiêu đề chính 2 dòng */
+h1 {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+  color: var(--color-primary);
+}
+
+/* Khung bài báo: 2 cột 2fr : 1fr */
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+/* Drop cap cho đoạn văn đầu tiên */
+.cot-bai p:first-of-type::first-letter {
+  color: var(--color-primary);
+  font-size: 3rem;
+  font-weight: 700;
+  float: left;
+  line-height: 1;
+  margin-right: 6px;
+}
+
+.cot-bai img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Hộp phụ */
+aside {
+  margin-top: 24px;
+  border: 2px solid var(--color-cm);
+  background: var(--color-bg);
+  padding: 16px 20px;
+  border-radius: 6px;
+}
+aside h2 {
+  color: var(--color-cm);
+  margin-top: 0;
+}
+aside ul {
+  columns: 2;
+  column-gap: 24px;
+  margin: 0;
+  padding-left: 20px;
+}
+/* @media( điều kiện áp dụng)*/
+@media (max-width: 768px) {
+  .cot-bai {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+@media (max-width: 500px) {
+  body {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .cot-bai p:first-of-type::first-letter {
+    font-size: 2.4rem;
+  }
+
+  aside {
+    padding: 14px 16px;
+  }
+
+  aside ul {
+    columns: 1;
+  }
+}
