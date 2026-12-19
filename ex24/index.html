@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 24 — Bảng giá khoá học (Pricing Table)</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-bar">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Chuyển đổi chế độ sáng/tối"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Chế độ tối</span>
+        </button>
+      </div>
+
+      <div class="header-title">
+        <h1>Bảng giá khoá học</h1>
+        <p>Chọn gói phù hợp — hiệu ứng chuyển động và làm nổi bật gói phổ biến.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="pricing-grid" aria-label="Bảng giá 3 gói khoá học">
+        <!-- Gói 1: Starter -->
+        <article class="plan">
+          <span class="plan-badge">CƠ BẢN</span>
+          <h2 class="plan-name">Starter</h2>
+          <p class="plan-price">
+            <span class="price-value">0</span>
+            <span class="price-unit">đ</span>
+          </p>
+
+          <ul class="plan-features">
+            <li>12 bài HTML/CSS</li>
+            <li>Video hướng dẫn</li>
+            <li>Hỗ trợ qua email</li>
+          </ul>
+
+          <a href="#starter" class="plan-btn">Bắt đầu</a>
+        </article>
+
+        <!-- Gói 2: Pro (Nổi bật) -->
+        <article class="plan hot" aria-label="Gói Pro — Phổ biến nhất">
+          <span class="plan-badge">PHỔ BIẾN NHẤT</span>
+          <h2 class="plan-name">Pro</h2>
+          <p class="plan-price">
+            <span class="price-value">499</span>
+            <span class="price-unit">k/tháng</span>
+          </p>
+
+          <ul class="plan-features">
+            <li>30 bài HTML/CSS/JS</li>
+            <li>Bootstrap 6</li>
+            <li>Chấm bài + phản hồi</li>
+            <li>Hỗ trợ 1-1</li>
+          </ul>
+
+          <a href="#pro" class="plan-btn plan-btn-primary">Đăng ký ngay</a>
+        </article>
+
+        <!-- Gói 3: Team -->
+        <article class="plan">
+          <span class="plan-badge">NÂNG CAO</span>
+          <h2 class="plan-name">Team</h2>
+          <p class="plan-price">
+            <span class="price-value">1.2</span>
+            <span class="price-unit">tr/tháng</span>
+          </p>
+
+          <ul class="plan-features">
+            <li>Mọi quyền lợi gói Pro</li>
+            <li>Dự án nhóm</li>
+            <li>Mentor riêng</li>
+          </ul>
+
+          <a href="#team" class="plan-btn">Liên hệ</a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (CSS thuần)</p>
+    </footer>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "ex24-theme";
+        const root = document.documentElement;
+        const toggleBtn = document.getElementById("theme-toggle");
+        const iconEl = toggleBtn.querySelector(".theme-icon");
+        const labelEl = toggleBtn.querySelector(".theme-label");
+
+        function applyTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          const isDark = theme === "dark";
+          toggleBtn.setAttribute("aria-pressed", String(isDark));
+          iconEl.textContent = isDark ? "☀️" : "🌙";
+          labelEl.textContent = isDark ? "Chế độ sáng" : "Chế độ tối";
+        }
+
+        const savedTheme = localStorage.getItem(STORAGE_KEY);
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+        toggleBtn.addEventListener("click", function () {
+          const current = root.getAttribute("data-theme");
+          const next = current === "dark" ? "light" : "dark";
+          localStorage.setItem(STORAGE_KEY, next);
+          applyTheme(next);
+        });
+      })();
+    </script>
+  </body>
+</html>
