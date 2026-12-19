@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 20 — Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Bộ lọc SVG dùng cho hiệu ứng Wave -->
+    <svg class="svg-filters" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="song">
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="0.02 0.08"
+            numOctaves="2"
+            result="nhieu"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="nhieu"
+            scale="12"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <h1 class="sr-only">
+          Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter
+        </h1>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Chuyển đổi chế độ sáng/tối"
+          aria-pressed="true"
+        >
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+          <span class="theme-label">Chế độ sáng</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="lab-wrapper" aria-label="Khu vực trình diễn hiệu ứng ảnh">
+        <!-- Khung trưng bày ảnh ở giữa (.khung-anh) -->
+        <figure class="khung-anh">
+          <img
+            id="anh-mau"
+            class="anh-mau fx-gray"
+            src="images/hoahong.gif"
+            alt="Hoa hồng nghệ thuật minh họa 13 hiệu ứng ảnh CSS3 Filter và Transform"
+            width="260"
+            height="180"
+            loading="eager"
+          />
+          <figcaption class="chu-anh-kim">Special For You</figcaption>
+        </figure>
+
+        <!-- Thanh điều khiển 13 nút hiệu ứng (.thanh-nut) -->
+        <nav class="thanh-nut" aria-label="Danh sách 13 hiệu ứng ảnh">
+          <button
+            type="button"
+            class="nut-hieu-ung is-active"
+            data-effect="fx-gray"
+            aria-pressed="true"
+          >
+            Gray
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-xray"
+            aria-pressed="false"
+          >
+            Xray
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-invert"
+            aria-pressed="false"
+          >
+            Invert
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-fliph"
+            aria-pressed="false"
+          >
+            FlipH
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-flipv"
+            aria-pressed="false"
+          >
+            FlipV
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-glow"
+            aria-pressed="false"
+          >
+            Glow
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-shadow"
+            aria-pressed="false"
+          >
+            Shadow
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-bold-shadow"
+            aria-pressed="false"
+          >
+            Bold Shadow
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-dropshadow"
+            aria-pressed="false"
+          >
+            DropShadow
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-blur"
+            aria-pressed="false"
+          >
+            Blur
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-wave"
+            aria-pressed="false"
+          >
+            Wave
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-mask"
+            aria-pressed="false"
+          >
+            Mask
+          </button>
+          <button
+            type="button"
+            class="nut-hieu-ung"
+            data-effect="fx-alpha"
+            aria-pressed="false"
+          >
+            Alpha
+          </button>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="trang-thai-hieu-ung" aria-live="polite">
+        Đang áp dụng hiệu ứng: <strong>Gray</strong> (<code>filter: grayscale(1)</code>)
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        // 1. Quản lý 13 hiệu ứng ảnh CSS3 & SVG Filter
+        const anhMau = document.getElementById("anh-mau");
+        const buttons = document.querySelectorAll(".nut-hieu-ung");
+        const statusEl = document.getElementById("trang-thai-hieu-ung");
+
+        const effectDescriptions = {
+          "fx-gray": "filter: grayscale(1)",
+          "fx-xray": "filter: grayscale(1) invert(1)",
+          "fx-invert": "filter: invert(1)",
+          "fx-fliph": "transform: scaleX(-1)",
+          "fx-flipv": "transform: scaleY(-1)",
+          "fx-glow": "filter: drop-shadow(0 0 12px #ffd54f)",
+          "fx-shadow": "filter: drop-shadow(6px 6px 8px rgba(0,0,0,0.75))",
+          "fx-bold-shadow": "filter: drop-shadow(12px 12px 2px rgba(0,0,0,0.9))",
+          "fx-dropshadow": "filter: drop-shadow(8px 10px 4px rgba(13,110,253,0.7))",
+          "fx-blur": "filter: blur(4px)",
+          "fx-wave": "filter: url(#song)",
+          "fx-mask": "mask-image: radial-gradient(...) + sepia/hue-rotate",
+          "fx-alpha": "filter: opacity(0.45)",
+        };
+
+        const allClasses = Object.keys(effectDescriptions);
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const effectClass = btn.getAttribute("data-effect");
+            if (!effectClass) return;
+
+            buttons.forEach(function (item) {
+              item.classList.remove("is-active");
+              item.setAttribute("aria-pressed", "false");
+            });
+
+            btn.classList.add("is-active");
+            btn.setAttribute("aria-pressed", "true");
+
+            anhMau.classList.remove.apply(anhMau.classList, allClasses);
+            anhMau.classList.add(effectClass);
+
+            statusEl.innerHTML =
+              "Đang áp dụng hiệu ứng: <strong>" +
+              btn.textContent.trim() +
+              "</strong> (<code>" +
+              effectDescriptions[effectClass] +
+              "</code>)";
+          });
+        });
+
+        // 2. Chuyển đổi Dark / Light Mode (mặc định Dark Mode theo giao diện mục tiêu)
+        const STORAGE_KEY = "ex20-theme";
+        const root = document.documentElement;
+        const toggleBtn = document.getElementById("theme-toggle");
+        const iconEl = toggleBtn.querySelector(".theme-icon");
+        const labelEl = toggleBtn.querySelector(".theme-label");
+
+        function applyTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          const isDark = theme === "dark";
+          toggleBtn.setAttribute("aria-pressed", String(isDark));
+          iconEl.textContent = isDark ? "☀️" : "🌙";
+          labelEl.textContent = isDark ? "Chế độ sáng" : "Chế độ tối";
+        }
+
+        const savedTheme = localStorage.getItem(STORAGE_KEY);
+        applyTheme(savedTheme || "dark");
+
+        toggleBtn.addEventListener("click", function () {
+          const current = root.getAttribute("data-theme");
+          const next = current === "dark" ? "light" : "dark";
+          localStorage.setItem(STORAGE_KEY, next);
+          applyTheme(next);
+        });
+      })();
+    </script>
+  </body>
+</html>
