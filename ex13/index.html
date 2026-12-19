@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 13 — Đồng hồ số điện tử thời gian thực</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-bar">
+        <h1 class="sr-only">Đồng hồ số điện tử thời gian thực</h1>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Chuyển đổi chế độ sáng/tối"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Chế độ tối</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="dong-ho-wrapper" aria-label="Đồng hồ điện tử LED 7 thanh">
+        <!-- Khung đồng hồ nền đen (#000000) -->
+        <div class="khung-dong-ho">
+          <time
+            id="thoi-gian-he-thong"
+            class="day-so-led"
+            datetime="00:00:00"
+            aria-label="Giờ hiện tại"
+          >
+            <img
+              id="gio-chuc"
+              class="chu-so"
+              src="images/00.gif"
+              alt="Chữ số hàng chục của giờ"
+              width="64"
+              height="104"
+            />
+            <img
+              id="gio-donvi"
+              class="chu-so"
+              src="images/00.gif"
+              alt="Chữ số hàng đơn vị của giờ"
+              width="64"
+              height="104"
+            />
+            <img
+              class="hai-cham"
+              src="images/haicham.gif"
+              alt="Dấu hai chấm"
+              width="28"
+              height="104"
+            />
+            <img
+              id="phut-chuc"
+              class="chu-so"
+              src="images/00.gif"
+              alt="Chữ số hàng chục của phút"
+              width="64"
+              height="104"
+            />
+            <img
+              id="phut-donvi"
+              class="chu-so"
+              src="images/00.gif"
+              alt="Chữ số hàng đơn vị của phút"
+              width="64"
+              height="104"
+            />
+            <img
+              class="hai-cham"
+              src="images/haicham.gif"
+              alt="Dấu hai chấm"
+              width="28"
+              height="104"
+            />
+            <img
+              id="giay-chuc"
+              class="chu-so"
+              src="images/00.gif"
+              alt="Chữ số hàng chục của giây"
+              width="64"
+              height="104"
+            />
+            <img
+              id="giay-donvi"
+              class="chu-so"
+              src="images/00.gif"
+              alt="Chữ số hàng đơn vị của giây"
+              width="64"
+              height="104"
+            />
+          </time>
+        </div>
+
+        <!-- Khung lời chào theo giờ hệ thống -->
+        <article class="khung-loi-chao" aria-live="polite">
+          <p id="loi-chao" class="loi-chao">Chào buổi sáng</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Bài 13 — Đồng hồ số điện tử thời gian thực với <code>setInterval</code> &amp; <code>color-mix()</code></p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
