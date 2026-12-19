@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 21 — Hệ thống bài tập Lập trình Web</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="portal-layout">
+      <!-- Vùng 1: Banner trên cùng -->
+      <header class="banner">
+        <div class="banner-brand">
+          <img
+            src="images/LogoTT.gif"
+            alt="Logo Trung Tâm Tin học ĐH KHTN"
+            width="108"
+            height="44"
+            loading="eager"
+          />
+          <h1>Hệ thống bài tập Lập trình Web</h1>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Chuyển đổi chế độ sáng/tối"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Chế độ tối</span>
+        </button>
+      </header>
+
+      <!-- Vùng 2: Menu dọc bên trái -->
+      <nav class="menu" aria-label="Danh mục bài tập">
+        <ul class="menu-list">
+          <li>
+            <a
+              href="#html"
+              class="menu-link is-active"
+              data-topic="html"
+              aria-current="page"
+            >
+              Ngôn ngữ HTML
+            </a>
+          </li>
+          <li>
+            <a href="#js" class="menu-link" data-topic="js">
+              Ngôn ngữ JavaScript
+            </a>
+          </li>
+          <li>
+            <a href="#js-objects" class="menu-link" data-topic="js-objects">
+              Các đối tượng trong JavaScript
+            </a>
+          </li>
+          <li>
+            <a href="#css" class="menu-link" data-topic="css">
+              CSS và bố cục hiện đại
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Vùng 3: Nội dung chính -->
+      <main class="main-content" id="noi-dung-chinh">
+        <article class="lesson-article">
+          <h2 id="lesson-title" class="lesson-title">Bài tập HTML cơ bản</h2>
+
+          <ul
+            id="lesson-topics"
+            class="topic-bar"
+            aria-label="Danh sách bài thực hành"
+          >
+            <li>Đảo chuỗi</li>
+            <li>Phân tích chuỗi</li>
+            <li>Tìm và thay thế</li>
+          </ul>
+
+          <section
+            class="exercise-card"
+            aria-labelledby="lesson-title"
+          >
+            <p id="card-intro" class="card-intro">
+              Thiết kế trang web có nội dung như sau:
+            </p>
+            <div id="demo-output" class="demo-output">
+              <p class="demo-heading">Trung Tâm Tin học – ĐH KHTN</p>
+              <p class="demo-sub">
+                Chào mừng các bạn đến với ngôn ngữ HTML
+              </p>
+            </div>
+          </section>
+        </article>
+      </main>
+
+      <!-- Vùng 4: Quảng cáo bên phải -->
+      <aside class="qc" aria-label="Quảng cáo khóa học">
+        <figure class="ad-item">
+          <a href="#dang-ky-web" aria-label="Quảng cáo 1 — Khóa học Lập trình Web">
+            <img
+              src="images/Qcao01.gif"
+              alt="Quảng cáo 1 — Khóa học Lập trình Web HTML5, CSS3, JavaScript"
+              width="200"
+              height="120"
+              loading="lazy"
+            />
+          </a>
+          <figcaption class="sr-only">
+            Quảng cáo 1: Khóa học Lập trình Web thực chiến
+          </figcaption>
+        </figure>
+
+        <figure class="ad-item">
+          <a href="#lo-trinh-khtn" aria-label="Quảng cáo 2 — Trung Tâm Tin học ĐH KHTN">
+            <img
+              src="images/Qcao02.gif"
+              alt="Quảng cáo 2 — Trung Tâm Tin học ĐH KHTN, CSS Grid và Responsive UI"
+              width="200"
+              height="120"
+              loading="lazy"
+            />
+          </a>
+          <figcaption class="sr-only">
+            Quảng cáo 2: Lộ trình thực hành CSS Grid và Responsive UI
+          </figcaption>
+        </figure>
+      </aside>
+    </div>
+
+    <script>
+      (function () {
+        // 1. Dark Mode với prefers-color-scheme và localStorage
+        const root = document.documentElement;
+        const toggleBtn = document.getElementById("theme-toggle");
+        const iconEl = toggleBtn.querySelector(".theme-icon");
+        const labelEl = toggleBtn.querySelector(".theme-label");
+
+        function applyTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          const isDark = theme === "dark";
+          toggleBtn.setAttribute("aria-pressed", String(isDark));
+          iconEl.textContent = isDark ? "☀️" : "🌙";
+          labelEl.textContent = isDark ? "Chế độ sáng" : "Chế độ tối";
+        }
+
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+        toggleBtn.addEventListener("click", function () {
+          const current = root.getAttribute("data-theme");
+          const next = current === "dark" ? "light" : "dark";
+          localStorage.setItem("theme", next);
+          applyTheme(next);
+        });
+
+        // 2. Chuyển đổi nội dung bài tập khi chọn mục trên Menu dọc
+        const lessons = {
+          html: {
+            title: "Bài tập HTML cơ bản",
+            topics: ["Đảo chuỗi", "Phân tích chuỗi", "Tìm và thay thế"],
+            intro: "Thiết kế trang web có nội dung như sau:",
+            heading: "Trung Tâm Tin học – ĐH KHTN",
+            sub: "Chào mừng các bạn đến với ngôn ngữ HTML",
+          },
+          js: {
+            title: "Bài tập Ngôn ngữ JavaScript",
+            topics: ["Biến & Kiểu dữ liệu", "Cấu trúc rẽ nhánh", "Vòng lặp & Hàm"],
+            intro: "Viết chương trình JavaScript thực hiện yêu cầu sau:",
+            heading: "Thực hành JavaScript cơ bản",
+            sub: "Xử lý sự kiện DOM và kiểm tra dữ liệu biểu mẫu",
+          },
+          "js-objects": {
+            title: "Các đối tượng trong JavaScript",
+            topics: ["String & Array", "Date & Math", "Window & Document"],
+            intro: "Vận dụng các đối tượng dựng sẵn trong JavaScript:",
+            heading: "Đối tượng String, Array & Date",
+            sub: "Tách họ tên, định dạng ngày giờ và thống kê mảng số",
+          },
+          css: {
+            title: "CSS và bố cục hiện đại",
+            topics: ["Flexbox", "CSS Grid Areas", "Responsive @media"],
+            intro: "Xây dựng bố cục cổng thông tin 4 vùng chuẩn HTML5/CSS3:",
+            heading: "CSS Grid Template Areas",
+            sub: "Thay thế hoàn toàn thẻ frameset và tối ưu trên di động",
+          },
+        };
+
+        const menuLinks = document.querySelectorAll(".menu-link");
+        const titleEl = document.getElementById("lesson-title");
+        const topicsEl = document.getElementById("lesson-topics");
+        const introEl = document.getElementById("card-intro");
+        const outputEl = document.getElementById("demo-output");
+
+        menuLinks.forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            event.preventDefault();
+            const key = link.getAttribute("data-topic");
+            const data = lessons[key];
+            if (!data) return;
+
+            menuLinks.forEach(function (item) {
+              item.classList.remove("is-active");
+              item.removeAttribute("aria-current");
+            });
+            link.classList.add("is-active");
+            link.setAttribute("aria-current", "page");
+
+            titleEl.textContent = data.title;
+            topicsEl.innerHTML = data.topics
+              .map(function (t) {
+                return "<li>" + t + "</li>";
+              })
+              .join("");
+            introEl.textContent = data.intro;
+            outputEl.innerHTML =
+              '<p class="demo-heading">' +
+              data.heading +
+              "</p>" +
+              '<p class="demo-sub">' +
+              data.sub +
+              "</p>";
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
