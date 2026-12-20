@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 16 — Danh sách việc cần làm (To-do App)</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <article class="ung-dung">
+        <header class="dau-ung-dung">
+          <div class="tieu-de-nhom">
+            <h1>Danh sách việc cần làm</h1>
+            <p>
+              Thêm việc mới, đánh dấu hoàn thành hoặc xóa - tất cả bằng
+              JavaScript.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Chuyển đổi chế độ sáng/tối"
+            aria-pressed="false"
+          >
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+            <span class="theme-label">Tối</span>
+          </button>
+        </header>
+
+        <form id="form-them-viec" class="thanh-nhap" autocomplete="off">
+          <label for="o-nhap-viec" class="sr-only">Nhập công việc mới</label>
+          <input
+            type="text"
+            id="o-nhap-viec"
+            class="o-nhap"
+            placeholder="Nhập việc cần làm rồi nhấn Enter..."
+            maxlength="160"
+            required
+          />
+          <button type="submit" class="nut-them">Thêm</button>
+        </form>
+
+        <section aria-label="Danh sách công việc">
+          <ul id="danh-sach-viec" class="danh-sach"></ul>
+        </section>
+
+        <footer class="chan-trang">
+          <p id="thong-ke" aria-live="polite">Còn 0 việc chưa hoàn thành</p>
+        </footer>
+      </article>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
