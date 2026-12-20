@@ -1,74 +1,76 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi" data-bs-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Du lịch Việt Nam!</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <title>Bài 25 — CSE.TLU Travel (Bootstrap 6)</title>
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
       integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+  <body class="bg-1">
     <header>
-      <nav class="navbar md:navbar-expand fg-contrast-primary">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">Navbar</a>
+      <nav
+        class="navbar lg:navbar-expand bg-primary"
+        data-bs-theme="dark"
+        aria-label="Điều hướng chính"
+      >
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="#">CSE.TLU Travel</a>
+
           <button
             class="btn-icon navbar-toggler"
             type="button"
             data-bs-toggle="drawer"
-            data-bs-target="#navbarDrawer"
-            aria-controls="navbarDrawer"
-            aria-label="Toggle navigation"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-label="Mở menu điều hướng"
           >
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
+
           <dialog
             class="drawer drawer-end"
-            id="navbarDrawer"
-            aria-labelledby="navbarDrawerLabel"
+            id="menu"
+            aria-labelledby="menu-title"
           >
             <div class="drawer-header">
-              <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+              <h2 class="drawer-title h5 mb-0" id="menu-title">CSE.TLU Travel</h2>
               <button
                 type="button"
                 class="btn-close"
                 data-bs-dismiss="drawer"
-                aria-label="Close"
+                aria-label="Đóng menu"
               ></button>
             </div>
-            <div class="drawer-body mb-2 md:mb-0">
+            <div class="drawer-body">
               <ul class="nav navbar-nav ms-auto">
                 <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="#"
-                    >Home</a
-                  >
+                  <a class="nav-link active" aria-current="page" href="#">
+                    Trang chủ
+                  </a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="#">Link</a>
+                  <a class="nav-link" href="#diem-den">Điểm đến</a>
                 </li>
                 <li class="nav-item">
+                  <a class="nav-link" href="#lien-he">Liên hệ</a>
+                </li>
+                <li class="nav-item theme-nav-item">
                   <button
-                    class="nav-link"
                     type="button"
-                    data-bs-toggle="menu"
-                    aria-expanded="false"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Chuyển đổi chế độ sáng/tối"
+                    aria-pressed="false"
                   >
-                    Menu
+                    <span class="theme-icon" aria-hidden="true">🌙</span>
+                    <span class="theme-label">Tối</span>
                   </button>
-                  <div class="menu">
-                    <a class="menu-item" href="#">Action</a>
-                    <a class="menu-item" href="#">Another action</a>
-                    <hr class="menu-divider" />
-                    <a class="menu-item" href="#">Something else here</a>
-                  </div>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link disabled" aria-disabled="true">Disabled</a>
                 </li>
               </ul>
             </div>
@@ -77,11 +79,139 @@
       </nav>
     </header>
 
+    <main class="container py-7">
+      <!-- Khối tiêu đề mở đầu (Hero Banner) -->
+      <section
+        class="hero-box p-7 mb-7 bg-white rounded-5 shadow-sm"
+        aria-labelledby="hero-title"
+      >
+        <h1 id="hero-title" class="fs-3xl fw-bold">Khám phá Việt Nam</h1>
+        <p class="fg-3 mb-0">
+          Giao diện sử dụng Bootstrap Navbar và Grid 12 cột
+        </p>
+      </section>
+
+      <!-- Danh sách 3 địa danh trên lưới 12 cột -->
+      <section id="diem-den" aria-label="Danh sách 3 điểm đến du lịch nổi bật">
+        <div class="row g-7">
+          <div class="md:col-4">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/1-vinh-ha-long.jpg"
+                class="card-img-top"
+                alt="Toàn cảnh Vịnh Hạ Long với hàng nghìn đảo đá vôi"
+                width="547"
+                height="365"
+                loading="eager"
+              />
+              <div class="card-body">
+                <h2 class="card-title h5">Vịnh Hạ Long</h2>
+                <p class="card-text fg-3">
+                  Kỳ quan thiên nhiên thế giới với hàng nghìn đảo đá vôi.
+                </p>
+                <a
+                  href="#lien-he"
+                  class="btn-outline theme-primary btn-sm align-self-start"
+                >
+                  Xem thêm
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="md:col-4">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/3-thac-ban-gioc.jpg"
+                class="card-img-top"
+                alt="Thác Bản Giốc hùng vĩ giữa núi rừng Cao Bằng"
+                width="552"
+                height="362"
+                loading="eager"
+              />
+              <div class="card-body">
+                <h2 class="card-title h5">Thác Bản Giốc</h2>
+                <p class="card-text fg-3">
+                  Thác nước hùng vĩ bậc nhất vùng biên giới phía Bắc.
+                </p>
+                <a
+                  href="#lien-he"
+                  class="btn-outline theme-primary btn-sm align-self-start"
+                >
+                  Xem thêm
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="md:col-4">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/4-fansipan.jpg"
+                class="card-img-top"
+                alt="Đỉnh Fansipan giữa biển mây vùng Tây Bắc"
+                width="597"
+                height="335"
+                loading="eager"
+              />
+              <div class="card-body">
+                <h2 class="card-title h5">Đỉnh Fansipan</h2>
+                <p class="card-text fg-3">
+                  Nóc nhà Đông Dương giữa biển mây Tây Bắc.
+                </p>
+                <a
+                  href="#lien-he"
+                  class="btn-outline theme-primary btn-sm align-self-start"
+                >
+                  Xem thêm
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="lien-he" class="bg-black fg-white text-center py-5 mt-7">
+      <p class="mb-0">&copy; 2026 CSE.TLU - Bootstrap 6</p>
+    </footer>
+
     <script
       type="module"
       src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
       crossorigin="anonymous"
     ></script>
+    <script>
+      (function () {
+        const STORAGE_KEY = "ex25-theme";
+        const root = document.documentElement;
+        const toggleBtn = document.getElementById("theme-toggle");
+        const iconEl = toggleBtn.querySelector(".theme-icon");
+        const labelEl = toggleBtn.querySelector(".theme-label");
+
+        function applyTheme(theme) {
+          root.setAttribute("data-bs-theme", theme);
+          const isDark = theme === "dark";
+          toggleBtn.setAttribute("aria-pressed", String(isDark));
+          iconEl.textContent = isDark ? "☀️" : "🌙";
+          labelEl.textContent = isDark ? "Sáng" : "Tối";
+        }
+
+        const savedTheme = localStorage.getItem(STORAGE_KEY);
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+        toggleBtn.addEventListener("click", function () {
+          const current = root.getAttribute("data-bs-theme");
+          const next = current === "dark" ? "light" : "dark";
+          localStorage.setItem(STORAGE_KEY, next);
+          applyTheme(next);
+        });
+      })();
+    </script>
   </body>
 </html>
