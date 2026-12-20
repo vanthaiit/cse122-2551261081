@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 23 — Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-bar">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Chuyển đổi chế độ sáng/tối"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Chế độ tối</span>
+        </button>
+      </div>
+
+      <div class="header-title">
+        <h1>Thư viện ảnh — Hiệu ứng Hover</h1>
+        <p>Rê chuột lên ảnh để thấy hiệu ứng phóng to (zoom) và lớp phủ chú thích.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="luoi-anh" aria-label="Thư viện 6 danh thắng Việt Nam">
+        <figure class="o-anh" tabindex="0">
+          <img
+            src="images/1-vinh-ha-long.jpg"
+            alt="Bãi biển cát trắng và hàng dừa tại Vịnh Hạ Long"
+            width="547"
+            height="365"
+            loading="eager"
+          />
+          <figcaption class="lop-phu">Vịnh Hạ Long</figcaption>
+        </figure>
+
+        <figure class="o-anh" tabindex="0">
+          <img
+            src="images/2-hang-son-doong.jpg"
+            alt="Ánh sáng chiếu xuống thảm thực vật bên trong Hang Sơn Đoòng"
+            width="209"
+            height="148"
+            loading="eager"
+          />
+          <figcaption class="lop-phu">Hang Sơn Đoòng</figcaption>
+        </figure>
+
+        <figure class="o-anh" tabindex="0">
+          <img
+            src="images/3-thac-ban-gioc.jpg"
+            alt="Toàn cảnh Thác Bản Giốc hùng vĩ giữa núi rừng Cao Bằng"
+            width="552"
+            height="362"
+            loading="eager"
+          />
+          <figcaption class="lop-phu">Thác Bản Giốc</figcaption>
+        </figure>
+
+        <figure class="o-anh" tabindex="0">
+          <img
+            src="images/4-fansipan.jpg"
+            alt="Biển mây bồng bềnh nhìn từ đỉnh núi Fansipan"
+            width="597"
+            height="335"
+            loading="lazy"
+          />
+          <figcaption class="lop-phu">Fansipan</figcaption>
+        </figure>
+
+        <figure class="o-anh" tabindex="0">
+          <img
+            src="images/5-mekong.jpg"
+            alt="Cảnh chợ nổi nhộn nhịp trên sông nước Đồng bằng sông Cửu Long"
+            width="270"
+            height="148"
+            loading="lazy"
+          />
+          <figcaption class="lop-phu">Đồng bằng sông Cửu Long</figcaption>
+        </figure>
+
+        <figure class="o-anh" tabindex="0">
+          <img
+            src="images/6-dong-phong-nha.jpg"
+            alt="Hệ thống thạch nhũ lung linh bên trong Động Phong Nha"
+            width="270"
+            height="148"
+            loading="lazy"
+          />
+          <figcaption class="lop-phu">Động Phong Nha</figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Bài 23 — Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom</p>
+    </footer>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "ex23-theme";
+        const root = document.documentElement;
+        const toggleBtn = document.getElementById("theme-toggle");
+        const iconEl = toggleBtn.querySelector(".theme-icon");
+        const labelEl = toggleBtn.querySelector(".theme-label");
+
+        function applyTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          const isDark = theme === "dark";
+          toggleBtn.setAttribute("aria-pressed", String(isDark));
+          iconEl.textContent = isDark ? "☀️" : "🌙";
+          labelEl.textContent = isDark ? "Chế độ sáng" : "Chế độ tối";
+        }
+
+        const savedTheme = localStorage.getItem(STORAGE_KEY);
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+        toggleBtn.addEventListener("click", function () {
+          const current = root.getAttribute("data-theme");
+          const next = current === "dark" ? "light" : "dark";
+          localStorage.setItem(STORAGE_KEY, next);
+          applyTheme(next);
+        });
+      })();
+    </script>
+  </body>
+</html>
