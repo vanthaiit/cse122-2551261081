@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 17 — Đăng ký tài khoản &amp; Kiểm tra hợp lệ dữ liệu</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-bar">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Chuyển đổi chế độ sáng/tối"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Chế độ tối</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <form id="form-dang-ky" class="the-dk" novalidate>
+        <header class="form-header">
+          <h1>Đăng ký tài khoản</h1>
+          <p>Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+        </header>
+
+        <div class="nhom-truong">
+          <label for="ho-ten">Họ và tên <span class="bat-buoc">*</span></label>
+          <input
+            type="text"
+            id="ho-ten"
+            name="hoTen"
+            placeholder="Ví dụ: Nguyễn Văn An"
+            autocomplete="name"
+            aria-describedby="tb-ho-ten"
+          />
+          <div id="tb-ho-ten" class="tb" aria-live="polite"></div>
+        </div>
+
+        <div class="nhom-truong">
+          <label for="email">Email <span class="bat-buoc">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Ví dụ: an.nv@tlu.edu.vn"
+            autocomplete="email"
+            aria-describedby="tb-email"
+          />
+          <div id="tb-email" class="tb" aria-live="polite"></div>
+        </div>
+
+        <div class="nhom-truong">
+          <label for="mat-khau">Mật khẩu <span class="bat-buoc">*</span></label>
+          <input
+            type="password"
+            id="mat-khau"
+            name="matKhau"
+            placeholder="Tối thiểu 6 ký tự"
+            autocomplete="new-password"
+            aria-describedby="tb-mat-khau"
+          />
+          <div id="tb-mat-khau" class="tb" aria-live="polite"></div>
+        </div>
+
+        <div class="nhom-truong">
+          <label for="xac-nhan-mk"
+            >Xác nhận mật khẩu <span class="bat-buoc">*</span></label
+          >
+          <input
+            type="password"
+            id="xac-nhan-mk"
+            name="xacNhanMk"
+            placeholder="Nhập lại mật khẩu ở trên"
+            autocomplete="new-password"
+            aria-describedby="tb-xac-nhan-mk"
+          />
+          <div id="tb-xac-nhan-mk" class="tb" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" class="nut-dang-ky">Đăng ký</button>
+
+        <div
+          id="ket-qua-dk"
+          class="ket-qua"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <p>Bài 17 — Biểu mẫu Đăng ký tài khoản &amp; Kiểm tra hợp lệ dữ liệu</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
