@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 30 — Bảng điều khiển quản trị CSE.TLU Admin (Bootstrap 6)</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-1">
+    <div class="container-fluid px-0">
+      <div class="row g-0 min-vh-100 dashboard-layout">
+        <!-- 1. Thanh bên trái (Sidebar cố định 230px) -->
+        <aside
+          class="sidebar bg-inverse fg-white p-5"
+          aria-label="Thanh điều hướng quản trị"
+        >
+          <h2 class="h5 fw-bold border-bottom pb-3 mb-0">CSE.TLU Admin</h2>
+
+          <nav aria-label="Menu quản trị">
+            <ul class="nav flex-column gap-1 mt-5" id="sidebarNav">
+              <li class="nav-item">
+                <a
+                  class="nav-link w-100 justify-content-start active bg-primary fg-white rounded"
+                  aria-current="page"
+                  href="#tong-quan"
+                >
+                  Tổng quan
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link w-100 justify-content-start fg-white fg-opacity-50"
+                  href="#sinh-vien"
+                >
+                  Sinh viên
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link w-100 justify-content-start fg-white fg-opacity-50"
+                  href="#bai-tap"
+                >
+                  Bài tập
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link w-100 justify-content-start fg-white fg-opacity-50"
+                  href="#bao-cao"
+                >
+                  Báo cáo
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- 2. Khu vực nội dung chính -->
+        <main class="col p-7">
+          <!-- Thanh tiêu đề đầu trang -->
+          <header
+            class="dashboard-header d-flex justify-content-between align-items-center mb-7"
+          >
+            <h1 class="h3 fw-bold mb-0">Bảng điều khiển học phần Web</h1>
+            <div class="header-actions d-flex align-items-center gap-3">
+              <button
+                type="button"
+                id="theme-toggle"
+                class="theme-toggle"
+                aria-label="Chuyển đổi chế độ sáng/tối"
+                aria-pressed="false"
+              >
+                <span class="theme-icon" aria-hidden="true">🌙</span>
+                <span class="theme-label">Tối</span>
+              </button>
+              <button type="button" class="btn-solid theme-primary btn-sm">
+                + Thêm bài tập
+              </button>
+            </div>
+          </header>
+
+          <!-- Hàng 4 thẻ chỉ số thống kê (KPI Cards) -->
+          <section aria-label="Chỉ số thống kê tổng quan">
+            <div class="row g-5 mb-7">
+              <div class="md:col-3">
+                <article class="card shadow-sm border-0 h-100">
+                  <div class="card-body">
+                    <div class="fg-3 text-sm">Sinh viên</div>
+                    <p class="h3 fw-bold fg-primary mb-0">128</p>
+                    <div
+                      class="progress mt-3"
+                      role="progressbar"
+                      aria-label="Tỷ lệ sinh viên tham gia"
+                      aria-valuenow="80"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div
+                        class="progress-bar theme-primary"
+                        style="width: 80%"
+                      ></div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="md:col-3">
+                <article class="card shadow-sm border-0 h-100">
+                  <div class="card-body">
+                    <div class="fg-3 text-sm">Đã nộp</div>
+                    <p class="h3 fw-bold fg-success mb-0">96</p>
+                    <div
+                      class="progress mt-3"
+                      role="progressbar"
+                      aria-label="Tỷ lệ bài tập đã nộp"
+                      aria-valuenow="75"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div
+                        class="progress-bar theme-success"
+                        style="width: 75%"
+                      ></div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="md:col-3">
+                <article class="card shadow-sm border-0 h-100">
+                  <div class="card-body">
+                    <div class="fg-3 text-sm">Chưa nộp</div>
+                    <p class="h3 fw-bold fg-warning mb-0">32</p>
+                    <div
+                      class="progress mt-3"
+                      role="progressbar"
+                      aria-label="Tỷ lệ bài tập chưa nộp"
+                      aria-valuenow="25"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div
+                        class="progress-bar theme-warning"
+                        style="width: 25%"
+                      ></div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="md:col-3">
+                <article class="card shadow-sm border-0 h-100">
+                  <div class="card-body">
+                    <div class="fg-3 text-sm">Điểm TB</div>
+                    <p class="h3 fw-bold fg-danger mb-0">7.8</p>
+                    <div
+                      class="progress mt-3"
+                      role="progressbar"
+                      aria-label="Điểm trung bình học phần"
+                      aria-valuenow="78"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div
+                        class="progress-bar theme-danger"
+                        style="width: 78%"
+                      ></div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- Khối Tiến độ theo chương -->
+          <section
+            class="card shadow-sm border-0"
+            aria-labelledby="progress-title"
+          >
+            <header class="card-header bg-white fw-bold chapter-header">
+              <h2 id="progress-title" class="h6 fw-bold mb-0">
+                Tiến độ theo chương
+              </h2>
+            </header>
+            <ul class="list-group list-group-flush">
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                <span>Chương 1: HTML5 Cơ bản</span>
+                <span class="badge theme-success">Hoàn thành 100%</span>
+              </li>
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                <span>Chương 2: JavaScript DOM</span>
+                <span class="badge theme-primary">Đang học 85%</span>
+              </li>
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                <span>Chương 3: CSS3 Hiện đại</span>
+                <span class="badge theme-info">Đang học 70%</span>
+              </li>
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                <span>Chương 4: Bootstrap 6</span>
+                <span class="badge theme-warning">Mới mở 50%</span>
+              </li>
+            </ul>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module">
+      // 1. Tương tác chuyển mục đang chọn trên thanh bên trái
+      const sidebarNav = document.getElementById("sidebarNav");
+      if (sidebarNav) {
+        const links = Array.from(sidebarNav.querySelectorAll("a.nav-link"));
+        sidebarNav.addEventListener("click", (e) => {
+          const target = e.target.closest("a.nav-link");
+          if (!target) return;
+          e.preventDefault();
+
+          links.forEach((link) => {
+            const isActive = link === target;
+            link.classList.toggle("active", isActive);
+            link.classList.toggle("bg-primary", isActive);
+            link.classList.toggle("rounded", isActive);
+            link.classList.toggle("fg-opacity-50", !isActive);
+            if (isActive) {
+              link.setAttribute("aria-current", "page");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
+      }
+
+      // 2. Xử lý chuyển đổi chế độ Sáng / Tối (Dark Mode)
+      const STORAGE_KEY = "ex30-theme";
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("theme-toggle");
+
+      if (toggleBtn) {
+        const iconEl = toggleBtn.querySelector(".theme-icon");
+        const labelEl = toggleBtn.querySelector(".theme-label");
+
+        const applyTheme = (theme) => {
+          root.setAttribute("data-bs-theme", theme);
+          const isDark = theme === "dark";
+          toggleBtn.setAttribute("aria-pressed", String(isDark));
+          if (iconEl) iconEl.textContent = isDark ? "☀️" : "🌙";
+          if (labelEl) labelEl.textContent = isDark ? "Sáng" : "Tối";
+        };
+
+        const savedTheme = localStorage.getItem(STORAGE_KEY);
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+        toggleBtn.addEventListener("click", () => {
+          const current = root.getAttribute("data-bs-theme");
+          const next = current === "dark" ? "light" : "dark";
+          localStorage.setItem(STORAGE_KEY, next);
+          applyTheme(next);
+        });
+      }
+    </script>
+  </body>
+</html>
