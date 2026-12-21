@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 27 — Danh lam thắng cảnh (Bootstrap 6)</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-1 py-7">
+    <header class="container page-header mb-5">
+      <h1 class="h2 text-center fg-danger mb-0">Danh lam thắng cảnh</h1>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Chuyển đổi chế độ sáng/tối"
+        aria-pressed="false"
+      >
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-label">Tối</span>
+      </button>
+    </header>
+
+    <main class="container">
+      <!-- 1. Lưới 3 thẻ địa danh -->
+      <section aria-label="Danh sách địa danh du lịch nổi bật">
+        <div class="row g-7">
+          <div class="sm:col-6 lg:col-4">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/2-son-doong.jpg"
+                class="card-img-top"
+                alt="Khung cảnh kỳ vĩ bên trong Hang Sơn Đoòng tại Quảng Bình"
+                width="209"
+                height="148"
+                loading="eager"
+              />
+              <div class="card-body">
+                <h2 class="h5 card-title">Hang Sơn Đoòng</h2>
+                <p class="card-text fg-3">
+                  Hang động tự nhiên lớn nhất thế giới tại Quảng Bình.
+                </p>
+                <button
+                  type="button"
+                  class="btn-solid theme-danger mt-auto w-100"
+                  data-bs-toggle="dialog"
+                  data-bs-target="#md"
+                  data-title="Hang Sơn Đoòng"
+                  data-info="Địa điểm: Vườn quốc gia Phong Nha - Kẻ Bàng, Quảng Bình. Lịch trình thám hiểm: 4 ngày 3 đêm cùng đội ngũ chuyên gia. Giá vé tham khảo: ~75.000.000đ/người (cần đặt trước từ sớm)."
+                >
+                  Chi tiết
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="sm:col-6 lg:col-4">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/5-mekong.jpg"
+                class="card-img-top"
+                alt="Khung cảnh chợ nổi và sông nước Đồng bằng sông Cửu Long"
+                width="270"
+                height="148"
+                loading="eager"
+              />
+              <div class="card-body">
+                <h2 class="h5 card-title">Đồng bằng sông Cửu Long</h2>
+                <p class="card-text fg-3">
+                  Chợ nổi, miệt vườn trái cây và văn hóa sông nước miền Tây.
+                </p>
+                <button
+                  type="button"
+                  class="btn-solid theme-danger mt-auto w-100"
+                  data-bs-toggle="dialog"
+                  data-bs-target="#md"
+                  data-title="Đồng bằng sông Cửu Long"
+                  data-info="Địa điểm: Cần Thơ, Bến Tre, An Giang. Lịch trình gợi ý: 2 ngày 1 đêm khám phá chợ nổi Cái Răng, miệt vườn trái cây và đờn ca tài tử. Giá tour tham khảo: 2.500.000đ - 3.800.000đ/người."
+                >
+                  Chi tiết
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="sm:col-6 lg:col-4">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/6-phong-nha.jpg"
+                class="card-img-top"
+                alt="Hệ thống thạch nhũ lung linh trong Động Phong Nha"
+                width="270"
+                height="148"
+                loading="eager"
+              />
+              <div class="card-body">
+                <h2 class="h5 card-title">Động Phong Nha</h2>
+                <p class="card-text fg-3">
+                  Hệ thống thạch nhũ kỳ ảo bên dòng sông Son xanh biếc.
+                </p>
+                <button
+                  type="button"
+                  class="btn-solid theme-danger mt-auto w-100"
+                  data-bs-toggle="dialog"
+                  data-bs-target="#md"
+                  data-title="Động Phong Nha"
+                  data-info="Địa điểm: Huyện Bố Trạch, tỉnh Quảng Bình. Lịch trình gợi ý: 1 ngày đi thuyền ngược dòng sông Son khám phá hang Bi Ký và hang Cô Tiên. Giá vé tham khảo: 150.000đ/người lớn."
+                >
+                  Chi tiết
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Khối Câu hỏi thường gặp (Accordion trên <details>) -->
+      <section class="mt-7" aria-label="Câu hỏi thường gặp">
+        <div class="accordion theme-primary shadow-sm" id="ac">
+          <details class="accordion-item" name="ac" open>
+            <summary class="accordion-header">
+              <span>Kinh nghiệm du lịch</span>
+              <svg
+                class="accordion-icon"
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </summary>
+            <div class="accordion-body">
+              Nên đặt vé trước 2 tuần và chuẩn bị trang phục phù hợp theo mùa.
+            </div>
+          </details>
+
+          <details class="accordion-item" name="ac">
+            <summary class="accordion-header">
+              <span>Chi phí dự kiến</span>
+              <svg
+                class="accordion-icon"
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </summary>
+            <div class="accordion-body">
+              Chi phí trung bình từ 2.500.000đ đến 5.500.000đ/người.
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Hộp thoại chi tiết (Bootstrap 6 Dialog) -->
+    <dialog class="dialog" id="md" aria-labelledby="mdTitle">
+      <div class="dialog-header">
+        <h2 class="h5 dialog-title" id="mdTitle">Thông tin địa danh</h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="dialog"
+          aria-label="Đóng hộp thoại"
+        ></button>
+      </div>
+      <div class="dialog-body" id="mdBody"></div>
+      <div class="dialog-footer">
+        <button
+          type="button"
+          class="btn-solid theme-secondary"
+          data-bs-dismiss="dialog"
+        >
+          Đóng
+        </button>
+      </div>
+    </dialog>
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module">
+      // 1. Cập nhật tiêu đề và nội dung Dialog theo nút "Chi tiết" vừa bấm
+      const md = document.getElementById("md");
+      const mdTitle = document.getElementById("mdTitle");
+      const mdBody = document.getElementById("mdBody");
+
+      if (md && mdTitle && mdBody) {
+        md.addEventListener("show.bs.dialog", (event) => {
+          const trigger = event.relatedTarget;
+          if (!trigger) return;
+          mdTitle.textContent =
+            trigger.getAttribute("data-title") || "Thông tin địa danh";
+          mdBody.textContent = trigger.getAttribute("data-info") || "";
+        });
+      }
+
+      // 2. Xử lý chuyển đổi chế độ Sáng / Tối (Dark Mode)
+      const STORAGE_KEY = "ex27-theme";
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("theme-toggle");
+
+      if (toggleBtn) {
+        const iconEl = toggleBtn.querySelector(".theme-icon");
+        const labelEl = toggleBtn.querySelector(".theme-label");
+
+        const applyTheme = (theme) => {
+          root.setAttribute("data-bs-theme", theme);
+          const isDark = theme === "dark";
+          toggleBtn.setAttribute("aria-pressed", String(isDark));
+          if (iconEl) iconEl.textContent = isDark ? "☀️" : "🌙";
+          if (labelEl) labelEl.textContent = isDark ? "Sáng" : "Tối";
+        };
+
+        const savedTheme = localStorage.getItem(STORAGE_KEY);
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+        toggleBtn.addEventListener("click", () => {
+          const current = root.getAttribute("data-bs-theme");
+          const next = current === "dark" ? "light" : "dark";
+          localStorage.setItem(STORAGE_KEY, next);
+          applyTheme(next);
+        });
+      }
+    </script>
+  </body>
+</html>
