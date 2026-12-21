@@ -1,0 +1,95 @@
+/* Bố cục trang đẩy chân trang xuống đáy và hiệu ứng chuyển chế độ mượt */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+main {
+  flex: 1;
+}
+
+/* Đảm bảo 3 ảnh địa danh có chiều cao đồng đều 180px */
+.card-img-top {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Căn chỉnh thẻ đồng đều và nút Xem thêm luôn thẳng hàng ở đáy */
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body .card-text {
+  flex: 1;
+}
+
+/* Nút chuyển chế độ Sáng/Tối trên thanh điều hướng */
+.theme-nav-item {
+  display: flex;
+  align-items: center;
+  margin-left: 0.75rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Tinh chỉnh giao diện Dark Mode cho khối Hero và thẻ */
+:root[data-bs-theme="dark"] body.bg-1 {
+  background-color: #0f172a !important;
+  color: #e2e8f0;
+}
+
+:root[data-bs-theme="dark"] .hero-box {
+  background-color: #1e293b !important;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+}
+
+:root[data-bs-theme="dark"] .card {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+:root[data-bs-theme="dark"] .fg-3 {
+  color: #94a3b8 !important;
+}
+
+/* Responsive trên màn hình hẹp khi menu thu gọn vào drawer (< 1024px) */
+@media (max-width: 1023px) {
+  .theme-nav-item {
+    margin-left: 0;
+    margin-top: 0.75rem;
+  }
+}
