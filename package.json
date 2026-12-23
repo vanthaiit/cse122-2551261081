@@ -1,0 +1,11 @@
+{
+  "name": "cse122-2551261081",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hệ thống bài tập thực hành Lập trình Web (HTML5, CSS3, JavaScript, Bootstrap 6) — CSE122",
+  "author": "vanthaiit <quachthai2k7nb@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
